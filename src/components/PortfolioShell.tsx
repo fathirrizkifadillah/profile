@@ -203,8 +203,8 @@ export function PortfolioShell({ content, telemetry }: PortfolioShellProps) {
             ease: "none",
             scrollTrigger: {
               trigger: risingBodyRef.current,
-              start: "top bottom",
-              end: "top 16%",
+              start: "top 80%",
+              end: "top 14%",
               scrub: true,
             },
           });
@@ -275,12 +275,8 @@ export function PortfolioShell({ content, telemetry }: PortfolioShellProps) {
         <Navbar locale={locale} onLocaleChange={setLocale} />
 
         <main className="relative z-10 flex-1">
-          {/* STAGE 1 — Pure Giant VEDORA Title Opening (~87dvh, natural scroll, zero slide-hijack) */}
-          <VedoraTitleStage
-            innerRef={heroInnerRef}
-            fullName={content.meta.fullName}
-            locale={locale}
-          />
+          {/* STAGE 1 — Pure Full-Span VEDORA Title Opening (~82dvh, natural scroll, zero slide-hijack) */}
+          <VedoraTitleStage innerRef={heroInnerRef} />
 
           {/* RISING BODY — Split Hero (vedora_cat + copy) rises smoothly over VEDORA title stage */}
           <div ref={risingBodyRef} className="relative z-10">

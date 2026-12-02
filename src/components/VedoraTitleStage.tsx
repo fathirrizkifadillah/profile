@@ -2,25 +2,18 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
-import type { Locale } from "@/data/profile";
 
 interface VedoraTitleStageProps {
   innerRef: RefObject<HTMLDivElement | null>;
-  fullName: string;
-  locale: Locale;
 }
 
 /**
- * Full-impact Opening Title Stage:
- * Giant Champagne Gold VEDORA wordmark centered in Void Black over the Interactive Grid,
- * featuring subtle 3D spring pointer tilt + letter-masked brushed-gold specular sheen.
- * Sized to ~86dvh so the Split Hero below naturally peeks into view without scroll hijacking.
+ * Pure Full-Span Opening Title Stage:
+ * Giant Champagne Gold VEDORA wordmark spanning cleanly across Void Black over the
+ * Interactive Grid, with subtle 3D spring pointer tilt + letter-masked brushed-gold sheen.
+ * Sized to ~82dvh so the Split Hero sheet edge peeks naturally at bottom with zero scroll-jack.
  */
-export function VedoraTitleStage({
-  innerRef,
-  fullName,
-  locale,
-}: VedoraTitleStageProps) {
+export function VedoraTitleStage({ innerRef }: VedoraTitleStageProps) {
   const stageRef = useRef<HTMLElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
@@ -74,31 +67,17 @@ export function VedoraTitleStage({
   return (
     <section
       ref={stageRef}
-      aria-label="Vedora title stage"
-      className="relative z-0 flex min-h-[78dvh] items-center justify-center px-4 py-12 sm:min-h-[84dvh] sm:px-6 lg:sticky lg:top-0 lg:min-h-[87dvh] lg:px-8"
+      aria-label="Vedora"
+      className="relative z-0 flex min-h-[72dvh] items-center justify-center px-4 pt-20 pb-8 sm:min-h-[78dvh] sm:px-6 sm:pt-24 sm:pb-10 lg:sticky lg:top-0 lg:min-h-[82dvh] lg:px-8"
     >
       <div
         ref={innerRef}
-        className="mx-auto flex w-full max-w-[1220px] flex-col items-center justify-center text-center will-change-transform"
+        className="mx-auto flex w-full max-w-[1320px] items-center justify-center will-change-transform"
         style={{ perspective: "1200px" }}
       >
-        {/* Subtle top coordinate line */}
+        {/* Full-span 3D-tilting VEDORA Wordmark with letter-masked brushed-gold sheen */}
         <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
-          className="mb-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[11px] tracking-[0.18em] text-ink-muted uppercase sm:mb-8"
-        >
-          <span className="text-ink-silver">{fullName}</span>
-          <span aria-hidden="true" className="hidden text-hairline-strong sm:inline">
-            /
-          </span>
-          <span className="text-accent">AI · EDGE VISION · IOT</span>
-        </motion.div>
-
-        {/* Massive 3D-tilting VEDORA Wordmark with letter-masked brushed-gold sheen */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 16 }}
+          initial={{ opacity: 0, scale: 0.94, y: 14 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.23, 1, 0.32, 1] }}
           style={
@@ -112,7 +91,7 @@ export function VedoraTitleStage({
                   transformStyle: "preserve-3d",
                 }
           }
-          className="relative w-full max-w-[360px] sm:max-w-[680px] lg:max-w-[1060px]"
+          className="relative w-full max-w-[92vw] sm:max-w-[88vw] lg:max-w-[1240px]"
         >
           {/* Base crisp Champagne Gold VEDORA wordmark */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -134,26 +113,6 @@ export function VedoraTitleStage({
               <div className="vedora-sheen-bar h-full w-[32%] bg-[#fff6df]/65 blur-[2px]" />
             </div>
           ) : null}
-        </motion.div>
-
-        {/* Quiet architectural footer line inside the opening stage */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.2, ease: [0.23, 1, 0.32, 1] }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-[11px] text-ink-muted sm:mt-10"
-        >
-          <span>MAUNC IOT LEAD</span>
-          <span aria-hidden="true" className="text-hairline-strong">
-            /
-          </span>
-          <span>VEDORA.MY.ID</span>
-          <span aria-hidden="true" className="hidden text-hairline-strong sm:inline">
-            /
-          </span>
-          <span className="text-ink-silver">
-            {locale === "en" ? "CLICK GRID TO PULSE" : "KLIK GRID UNTUK EFEK"}
-          </span>
         </motion.div>
       </div>
     </section>
