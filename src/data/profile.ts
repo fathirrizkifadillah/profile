@@ -581,10 +581,10 @@ export const CAPABILITIES: CapabilityBand[] = [
       "Flower FL",
       "RAG Pipelines",
       "Sentence-Transformers",
-      "OCI Generative AI",
+      "LLM Systems",
       "Prompt Engineering",
     ],
-    highlightMetric: "OCI GenAI Pro",
+    highlightMetric: "0-Byte FL Privacy",
   },
   {
     id: "ml-analytics",
