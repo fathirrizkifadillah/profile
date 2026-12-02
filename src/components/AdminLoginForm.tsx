@@ -58,8 +58,10 @@ export function AdminLoginForm({ isPasswordConfigured }: AdminLoginFormProps) {
             <div className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-hairline bg-bench p-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/elements/vedora_logo_gold.png"
+                src="/elements/vedora_logo_gold.webp"
                 alt="Vedora Studio"
+                width={28}
+                height={28}
                 className="h-full w-full object-contain"
               />
             </div>

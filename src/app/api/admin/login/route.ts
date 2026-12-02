@@ -21,7 +21,7 @@ export async function POST(request: Request) {
 
   const forwarded = request.headers.get("x-forwarded-for");
   const clientKey = forwarded ? forwarded.split(",")[0].trim() : "local";
-  const rate = checkRateLimit(clientKey);
+  const rate = await checkRateLimit(clientKey);
   if (!rate.allowed) {
     return NextResponse.json(
       {
@@ -40,14 +40,14 @@ export async function POST(request: Request) {
 
   const password = typeof body.password === "string" ? body.password : "";
   if (!verifyPassword(password)) {
-    recordFailedAttempt(clientKey);
+    await recordFailedAttempt(clientKey);
     return NextResponse.json(
       { error: "Password salah." },
       { status: 401 }
     );
   }
 
-  clearFailedAttempts(clientKey);
+  await clearFailedAttempts(clientKey);
   await setAdminSessionCookie();
   return NextResponse.json({ ok: true });
 }

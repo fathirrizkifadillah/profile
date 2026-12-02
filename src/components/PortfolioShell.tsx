@@ -67,6 +67,12 @@ export function PortfolioShell({ content, telemetry }: PortfolioShellProps) {
   const heroInnerRef = useRef<HTMLDivElement | null>(null);
   const risingBodyRef = useRef<HTMLDivElement | null>(null);
   const contactSlabRef = useRef<HTMLDivElement | null>(null);
+  const wordmarkRef = useRef<HTMLDivElement | null>(null);
+
+  // Sync <html lang> dynamically when switching EN / ID
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const emailHref = `mailto:${content.meta.email}`;
 
@@ -238,6 +244,29 @@ export function PortfolioShell({ content, telemetry }: PortfolioShellProps) {
             }
           );
         }
+        // 4. Monumental VEDORA wordmark finale subtle upward reveal
+        if (wordmarkRef.current) {
+          gsap.fromTo(
+            wordmarkRef.current,
+            {
+              y: isDesktop ? 48 : 20,
+              scale: isDesktop ? 0.94 : 0.98,
+              opacity: 0.35,
+            },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: wordmarkRef.current,
+                start: "top bottom",
+                end: "top 72%",
+                scrub: 0.6,
+              },
+            }
+          );
+        }
       },
       root
     );
@@ -273,39 +302,35 @@ export function PortfolioShell({ content, telemetry }: PortfolioShellProps) {
                   transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
                   className="lg:col-span-7"
                 >
-                  {/* Brand Identity with new Vedora Logo (ZERO green dots) */}
-                  <div className="flex items-center gap-3.5">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] border border-hairline bg-plate p-2">
+                  {/* Brand Wordmark (VEDORA with Fedora V) + Community Lead Identity */}
+                  <div className="flex flex-col items-start gap-2.5">
+                    <div className="flex flex-wrap items-center gap-3.5">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src="/elements/vedora_logo_light.png"
-                        alt={`${content.meta.alias} brand logo`}
-                        className="h-full w-full object-contain"
+                        src="/elements/vedora_horizontal.webp"
+                        alt="VEDORA"
+                        width={210}
+                        height={55}
+                        fetchPriority="high"
+                        className="h-9 w-auto object-contain select-none sm:h-11"
                       />
+                      <span aria-hidden="true" className="text-hairline-strong">
+                        /
+                      </span>
+                      <a
+                        href={content.meta.links.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="editorial-link font-mono text-xs text-ink-secondary transition-colors duration-150 hover:text-accent"
+                      >
+                        <DecryptedText
+                          text={`@${content.meta.githubUsername}`}
+                        />
+                      </a>
                     </div>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2 text-sm">
-                        <span className="font-display font-semibold text-ink">
-                          {content.meta.alias}
-                        </span>
-                        <span aria-hidden="true" className="text-ink-muted">
-                          /
-                        </span>
-                        <a
-                          href={content.meta.links.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="editorial-link font-mono text-xs text-ink-secondary transition-colors duration-150 hover:text-accent"
-                        >
-                          <DecryptedText
-                            text={`@${content.meta.githubUsername}`}
-                          />
-                        </a>
-                      </div>
-                      <p className="mt-0.5 font-mono text-xs font-medium text-accent">
-                        {heroStatus}
-                      </p>
-                    </div>
+                    <p className="font-mono text-xs font-medium text-accent">
+                      {heroStatus}
+                    </p>
                   </div>
 
                   {/* React Bits BlurText Headline */}
@@ -459,8 +484,11 @@ export function PortfolioShell({ content, telemetry }: PortfolioShellProps) {
                     <div className="flex aspect-[5/4] items-center justify-center bg-bench p-6 sm:p-8">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src="/elements/vedora_cat_clean.png"
+                        src="/elements/vedora_cat_clean.webp"
                         alt="Vedora Fedora Cat Mascot"
+                        width={360}
+                        height={304}
+                        fetchPriority="high"
                         className="max-h-[300px] w-auto object-contain select-none"
                       />
                     </div>
@@ -797,13 +825,43 @@ export function PortfolioShell({ content, telemetry }: PortfolioShellProps) {
               </div>
             </section>
 
+            {/* MONUMENTAL VEDORA BRAND WORDMARK BAND */}
+            <section
+              aria-label="Vedora brand signature"
+              className="relative z-20 overflow-hidden border-t border-hairline bg-bench py-14 sm:py-20"
+            >
+              <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+                <div
+                  ref={wordmarkRef}
+                  className="flex flex-col items-center will-change-transform"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/elements/vedora_horizontal.webp"
+                    alt="VEDORA Signature Wordmark"
+                    loading="lazy"
+                    decoding="async"
+                    width={1400}
+                    height={368}
+                    className="w-full max-w-[960px] object-contain select-none"
+                  />
+                  <div className="mt-6 flex w-full max-w-[960px] items-center justify-between border-t border-hairline pt-4 font-mono text-[11px] text-ink-muted">
+                    <span>AI SYSTEMS / EDGE VISION / IOT</span>
+                    <span className="text-accent">MIDNIGHT MONOCHROME</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
             <footer className="relative z-20 border-t border-hairline bg-bench py-8">
               <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-3 px-4 text-xs text-ink-muted sm:flex-row sm:items-center sm:px-6 lg:px-8">
                 <div className="flex items-center gap-2.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/elements/vedora_logo_gold.png"
+                    src="/elements/vedora_logo_gold.webp"
                     alt="Vedora"
+                    width={20}
+                    height={20}
                     className="h-5 w-5 object-contain"
                   />
                   <span className="font-display font-semibold text-ink">

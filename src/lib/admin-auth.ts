@@ -1,12 +1,24 @@
 import { createHash, createHmac, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
+import { createClient } from "redis";
 
 const SESSION_COOKIE = "vedora_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
 const failedAttempts = new Map<string, { count: number; resetAt: number }>();
 const MAX_ATTEMPTS = 8;
-const WINDOW_MS = 15 * 60 * 1000;
+const WINDOW_SECONDS = 15 * 60;
+const WINDOW_MS = WINDOW_SECONDS * 1000;
+
+function getRedisUrl(): string | null {
+  const url = process.env.REDIS_URL?.trim();
+  return url && url.length > 0 ? url : null;
+}
+
+function rateLimitKey(clientKey: string): string {
+  const hash = createHash("sha256").update(clientKey).digest("hex").slice(0, 24);
+  return `vedora:rl:admin:${hash}`;
+}
 
 export function getAdminPassword(): string | null {
   const configured = process.env.ADMIN_PASSWORD?.trim();
@@ -72,10 +84,38 @@ export function verifyPassword(input: string): boolean {
   return timingSafeEqual(a, b);
 }
 
-export function checkRateLimit(clientKey: string): {
+export async function checkRateLimit(clientKey: string): Promise<{
   allowed: boolean;
   retryAfterSeconds?: number;
-} {
+}> {
+  const redisUrl = getRedisUrl();
+  if (redisUrl) {
+    try {
+      const client = createClient({
+        url: redisUrl,
+        socket: { connectTimeout: 3000 },
+      });
+      await client.connect();
+      try {
+        const key = rateLimitKey(clientKey);
+        const raw = await client.get(key);
+        const count = raw ? Number.parseInt(raw, 10) : 0;
+        if (count >= MAX_ATTEMPTS) {
+          const ttl = await client.ttl(key);
+          return {
+            allowed: false,
+            retryAfterSeconds: ttl > 0 ? ttl : WINDOW_SECONDS,
+          };
+        }
+        return { allowed: true };
+      } finally {
+        await client.quit().catch(() => {});
+      }
+    } catch {
+      // Fall through to in-memory limiter if Redis is transiently unreachable
+    }
+  }
+
   const now = Date.now();
   const entry = failedAttempts.get(clientKey);
   if (!entry || entry.resetAt <= now) {
@@ -90,7 +130,30 @@ export function checkRateLimit(clientKey: string): {
   return { allowed: true };
 }
 
-export function recordFailedAttempt(clientKey: string): void {
+export async function recordFailedAttempt(clientKey: string): Promise<void> {
+  const redisUrl = getRedisUrl();
+  if (redisUrl) {
+    try {
+      const client = createClient({
+        url: redisUrl,
+        socket: { connectTimeout: 3000 },
+      });
+      await client.connect();
+      try {
+        const key = rateLimitKey(clientKey);
+        const nextCount = await client.incr(key);
+        if (nextCount === 1) {
+          await client.expire(key, WINDOW_SECONDS);
+        }
+        return;
+      } finally {
+        await client.quit().catch(() => {});
+      }
+    } catch {
+      // Fall through to local map
+    }
+  }
+
   const now = Date.now();
   const entry = failedAttempts.get(clientKey);
   if (!entry || entry.resetAt <= now) {
@@ -100,7 +163,24 @@ export function recordFailedAttempt(clientKey: string): void {
   }
 }
 
-export function clearFailedAttempts(clientKey: string): void {
+export async function clearFailedAttempts(clientKey: string): Promise<void> {
+  const redisUrl = getRedisUrl();
+  if (redisUrl) {
+    try {
+      const client = createClient({
+        url: redisUrl,
+        socket: { connectTimeout: 3000 },
+      });
+      await client.connect();
+      try {
+        await client.del(rateLimitKey(clientKey));
+      } finally {
+        await client.quit().catch(() => {});
+      }
+    } catch {
+      // Ignore transient Redis error
+    }
+  }
   failedAttempts.delete(clientKey);
 }
 

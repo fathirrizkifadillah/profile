@@ -321,8 +321,10 @@ export function AdminDashboard({
             <div className="flex h-9 w-9 items-center justify-center rounded-[9px] border border-hairline bg-bench p-1.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/elements/vedora_logo_gold.png"
+                src="/elements/vedora_logo_gold.webp"
                 alt="Vedora Studio"
+                width={24}
+                height={24}
                 className="h-full w-full object-contain"
               />
             </div>

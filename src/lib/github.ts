@@ -159,9 +159,10 @@ export async function getGitHubTelemetry(
     headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN.trim()}`;
   }
 
+  const signal = AbortSignal.timeout(3500);
   const fetchOpts = bypassCache
-    ? { headers, cache: "no-store" as const }
-    : { headers, next: { revalidate: 3600 } };
+    ? { headers, cache: "no-store" as const, signal }
+    : { headers, next: { revalidate: 3600 }, signal };
 
   try {
     const [userRes, reposRes] = await Promise.all([

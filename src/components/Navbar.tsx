@@ -48,8 +48,10 @@ export function Navbar({ locale, onLocaleChange }: NavbarProps) {
               <span className="flex h-8 w-8 items-center justify-center rounded-[7px] border border-hairline bg-bench p-1 transition-colors duration-150 group-hover:border-accent">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/elements/vedora_logo_gold.png"
+                  src="/elements/vedora_logo_gold.webp"
                   alt="Vedora logo"
+                  width={24}
+                  height={24}
                   className="h-full w-full object-contain"
                 />
               </span>

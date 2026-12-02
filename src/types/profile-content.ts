@@ -76,8 +76,7 @@ export const DEFAULT_PROFILE_CONTENT: ProfileContent = {
     email: PROFILE_META.email,
     githubUsername: "fathirrizkifadillah",
     avatarUrl: "https://avatars.githubusercontent.com/u/182001014?v=4",
-    bannerUrl:
-      "https://raw.githubusercontent.com/fathirrizkifadillah/fathirrizkifadillah/main/img/vedora_struggle%20(2).gif",
+    bannerUrl: "/elements/vedora_banner_hd.webp",
     showBanner: true,
     showGitHubPulse: true,
     university: PROFILE_META.university,

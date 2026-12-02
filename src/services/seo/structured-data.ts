@@ -22,10 +22,6 @@ export function personJsonLd(): JsonLd {
     description: SITE_DESCRIPTION,
     affiliation: [
       {
-        "@type": "EducationalOrganization",
-        name: "Universitas Siliwangi",
-      },
-      {
         "@type": "Organization",
         name: "MAUNC (Mechanical Autonomous Navigation Control)",
       },

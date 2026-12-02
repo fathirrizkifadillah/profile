@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -11,10 +12,23 @@ import {
 import type { Locale } from "@/data/profile";
 import type { GitHubTelemetry } from "@/lib/github";
 import type { FocusTrack, StackGroup } from "@/types/profile-content";
-import { SignalWorkbench } from "./SignalWorkbench";
 import { SocialIcon } from "./SocialIcons";
 import { DecryptedText } from "./reactbits/DecryptedText";
 import { SpotlightCard } from "./reactbits/SpotlightCard";
+
+const SignalWorkbench = dynamic(
+  () => import("./SignalWorkbench").then((mod) => mod.SignalWorkbench),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-full min-h-[410px] flex-col justify-between rounded-[14px] border border-hairline bg-bench p-5 sm:p-6">
+        <div className="h-10 w-2/3 animate-pulse rounded-[8px] bg-recess" />
+        <div className="mt-4 h-10 w-full animate-pulse rounded-[10px] bg-plate" />
+        <div className="mt-4 h-[250px] w-full animate-pulse rounded-[12px] bg-plate" />
+      </div>
+    ),
+  }
+);
 
 interface GitHubPulseSectionProps {
   locale: Locale;
@@ -34,13 +48,17 @@ interface GitHubPulseSectionProps {
   bannerUrl: string;
 }
 
-const HD_BANNER_URL =
-  "https://raw.githubusercontent.com/fathirrizkifadillah/fathirrizkifadillah/main/img/vedora_struggle%20(2).gif";
+const OPTIMIZED_BANNER_URL = "/elements/vedora_banner_hd.webp";
 
 function resolveBannerUrl(url: string): string {
-  // Auto-upgrade legacy 360x157 GIF URL to the 1440x628 HD version
-  if (url.endsWith("/img/vedora_struggle.gif")) {
-    return HD_BANNER_URL;
+  // Automatically serve the local 528 KB optimized animated WebP instead of the 6.3 MB GitHub raw GIF
+  if (
+    !url ||
+    url.includes("vedora_struggle.gif") ||
+    url.includes("vedora_struggle%20(2).gif") ||
+    url.includes("vedora_struggle (2).gif")
+  ) {
+    return OPTIMIZED_BANNER_URL;
   }
   return url;
 }
@@ -101,11 +119,15 @@ export function GitHubPulseSection({
                 <img
                   src={hdBannerSrc}
                   alt={`${alias} High-Resolution GitHub Banner`}
+                  loading="lazy"
+                  decoding="async"
+                  width={960}
+                  height={419}
                   className="h-full max-h-[370px] w-full object-cover"
                 />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline px-5 py-3 font-mono text-[11px] text-ink-secondary">
-                <span>1440×628 HD // {telemetry.publicRepos} public repos</span>
+                <span>HD ANIMATED WEBP // {telemetry.publicRepos} public repos</span>
                 <span className="text-ink-muted">
                   {telemetry.followers} followers
                 </span>
