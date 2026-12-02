@@ -145,6 +145,40 @@ body {
   }
 }
 
+/* Brushed-gold specular sheen clipped strictly to the VEDORA wordmark alpha mask */
+@keyframes vedora-sheen {
+  0%,
+  58% {
+    transform: translate3d(-135%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  66% {
+    opacity: 0.72;
+  }
+  88% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(235%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.vedora-wordmark-mask {
+  -webkit-mask-image: url("/elements/vedora_horizontal.webp");
+  mask-image: url("/elements/vedora_horizontal.webp");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.vedora-sheen-bar {
+  animation: vedora-sheen 6s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
 @layer base {
   :focus-visible {
     outline: 2px solid var(--accent);

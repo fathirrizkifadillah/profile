@@ -21,6 +21,7 @@ import { Navbar } from "./Navbar";
 import { ProjectsShowcase } from "./ProjectsShowcase";
 import { SmoothScrollProvider } from "./SmoothScrollProvider";
 import { SocialIcon, type SocialPlatform } from "./SocialIcons";
+import { VedoraTitleStage } from "./VedoraTitleStage";
 import { BlurText } from "./reactbits/BlurText";
 import { CountUp } from "./reactbits/CountUp";
 import { DecryptedText } from "./reactbits/DecryptedText";
@@ -193,17 +194,17 @@ export function PortfolioShell({ content, telemetry }: PortfolioShellProps) {
           isMobile: boolean;
         };
 
-        // 1. Desktop Curtain: as lower Obsidian sheet rises up, compact Hero gently recedes
+        // 1. Desktop Opening Stage Depth: giant VEDORA wordmark smoothly recedes as Split Hero rises
         if (isDesktop && heroInnerRef.current && risingBodyRef.current) {
           gsap.to(heroInnerRef.current, {
-            y: -36,
-            scale: 0.96,
-            opacity: 0.25,
+            y: -52,
+            scale: 0.89,
+            opacity: 0.14,
             ease: "none",
             scrollTrigger: {
               trigger: risingBodyRef.current,
               start: "top bottom",
-              end: "top 18%",
+              end: "top 16%",
               scrub: true,
             },
           });
@@ -274,190 +275,235 @@ export function PortfolioShell({ content, telemetry }: PortfolioShellProps) {
         <Navbar locale={locale} onLocaleChange={setLocale} />
 
         <main className="relative z-10 flex-1">
-          {/* HERO — Full Centered Monumental VEDORA Wordmark Showcase */}
-          <section className="relative z-0 flex min-h-[calc(100dvh-5.25rem)] items-center py-8 sm:py-10 lg:sticky lg:top-16 lg:py-8">
-            <div
-              ref={heroInnerRef}
-              className="mx-auto flex w-full max-w-[1160px] flex-col items-center px-4 text-center will-change-transform sm:px-6 lg:px-8"
-            >
-              {/* Subtle centered identity eyebrow */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-                className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 font-mono text-xs"
-              >
-                <span className="font-semibold text-ink">
-                  {content.meta.fullName}
-                </span>
-                <span aria-hidden="true" className="text-hairline-strong">
-                  /
-                </span>
-                <span className="font-medium text-accent">{heroStatus}</span>
-                <span aria-hidden="true" className="hidden text-hairline-strong sm:inline">
-                  /
-                </span>
-                <a
-                  href={content.meta.links.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="editorial-link hidden text-ink-secondary transition-colors duration-150 hover:text-accent sm:inline"
-                >
-                  <DecryptedText text={`@${content.meta.githubUsername}`} />
-                </a>
-              </motion.div>
+          {/* STAGE 1 — Pure Giant VEDORA Title Opening (~87dvh, natural scroll, zero slide-hijack) */}
+          <VedoraTitleStage
+            innerRef={heroInnerRef}
+            fullName={content.meta.fullName}
+            locale={locale}
+          />
 
-              {/* Centerpiece Monumental VEDORA Wordmark (Fedora V integrated) */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{
-                  duration: 0.52,
-                  delay: 0.05,
-                  ease: [0.23, 1, 0.32, 1],
-                }}
-                className="mt-6 w-full max-w-[330px] sm:mt-7 sm:max-w-[540px] lg:max-w-[680px]"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/elements/vedora_horizontal.webp"
-                  alt="VEDORA — Fathir Rizki Fadillah"
-                  width={1400}
-                  height={368}
-                  fetchPriority="high"
-                  className="h-auto w-full object-contain select-none"
-                />
-              </motion.div>
-
-              {/* Crisp semantic H1 display subtitle directly beneath VEDORA */}
-              <BlurText
-                key={`headline-${locale}`}
-                text={content.hero.headline[locale]}
-                className="mt-5 max-w-[34ch] font-display text-xl font-medium leading-[1.32] tracking-[-0.02em] text-ink-silver sm:mt-6 sm:text-2xl lg:text-[1.6rem]"
-              />
-
-              <p className="mt-3 max-w-[58ch] text-sm leading-[1.65] text-ink-secondary sm:text-[15px]">
-                {heroIntro}
-              </p>
-
-              {/* Centered High-Contrast CTAs: Champagne Gold Primary + Graphite Secondary */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.42,
-                  delay: 0.14,
-                  ease: [0.23, 1, 0.32, 1],
-                }}
-                className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-7"
-              >
-                <Magnet padding={38} magnetStrength={6}>
-                  <a
-                    href="#work"
-                    className="group inline-flex min-h-[46px] items-center gap-2.5 rounded-[10px] bg-accent px-5 text-sm font-bold text-bench transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-accent-hover active:scale-[0.97]"
-                  >
-                    <span>{content.hero.primaryCta[locale]}</span>
-                    <ArrowDownRight
-                      size={16}
-                      weight="bold"
-                      className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
-                    />
-                  </a>
-                </Magnet>
-
-                <CopyEmailButton
-                  email={content.meta.email}
-                  label={UI_COPY.hero.copyEmail[locale]}
-                  copiedLabel={UI_COPY.hero.copied[locale]}
-                />
-              </motion.div>
-
-              {/* Compact Bottom Architectural Bar: 4 Metrics + 4 Social Links */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.45,
-                  delay: 0.2,
-                  ease: [0.23, 1, 0.32, 1],
-                }}
-                className="mt-8 flex w-full max-w-[1000px] flex-col items-center justify-between gap-5 border-t border-hairline pt-5 lg:mt-10 lg:flex-row"
-              >
-                <dl className="grid w-full grid-cols-2 gap-x-6 gap-y-4 text-left sm:grid-cols-4 lg:w-auto lg:gap-x-8">
-                  <div>
-                    <dt className="font-mono text-[10px] text-ink-muted">
-                      GitHub
-                    </dt>
-                    <dd className="mt-0.5 font-display text-lg font-semibold tabular-nums text-ink">
-                      <CountUp to={telemetry.publicRepos} />{" "}
-                      <span className="font-mono text-[11px] font-normal text-ink-muted">
-                        repos
-                      </span>
-                    </dd>
-                  </div>
-
-                  <div>
-                    <dt className="font-mono text-[10px] text-ink-muted">
-                      {locale === "en" ? "Shipped" : "Dirilis"}
-                    </dt>
-                    <dd className="mt-0.5 font-display text-lg font-semibold tabular-nums text-ink">
-                      <CountUp to={content.projects.length} />{" "}
-                      <span className="font-mono text-[11px] font-normal text-ink-muted">
-                        {locale === "en" ? "systems" : "sistem"}
-                      </span>
-                    </dd>
-                  </div>
-
-                  <div>
-                    <dt className="font-mono text-[10px] text-ink-muted">
-                      {locale === "en" ? "Focus" : "Fokus"}
-                    </dt>
-                    <dd className="mt-0.5 font-display text-lg font-semibold text-ink">
-                      AI{" "}
-                      <span className="font-mono text-[11px] font-semibold text-accent">
-                        + IoT
-                      </span>
-                    </dd>
-                  </div>
-
-                  <div>
-                    <dt className="font-mono text-[10px] text-ink-muted">
-                      MAUNC Community
-                    </dt>
-                    <dd className="mt-0.5 font-display text-lg font-semibold text-ink">
-                      IoT{" "}
-                      <span className="font-mono text-[11px] font-semibold text-accent">
-                        Lead
-                      </span>
-                    </dd>
-                  </div>
-                </dl>
-
-                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-hairline pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7">
-                  {socialLinks.map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="editorial-link group inline-flex min-h-[34px] items-center gap-1.5 text-xs font-semibold text-ink-silver transition-colors duration-150 hover:text-accent"
-                    >
-                      <SocialIcon platform={social.platform} size={14} />
-                      <span>{social.label}</span>
-                      <ArrowUpRight
-                        size={11}
-                        weight="bold"
-                        className="text-ink-muted transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
-                      />
-                    </a>
-                  ))}
-                </div>
-              </motion.div>
-            </div>
-          </section>
-
-          {/* RISING LOWER PAGE CONTAINER — glides smoothly UP over the compact Hero */}
+          {/* RISING BODY — Split Hero (vedora_cat + copy) rises smoothly over VEDORA title stage */}
           <div ref={risingBodyRef} className="relative z-10">
+            {/* SPLIT HERO — Restored balanced 7/5 layout with vedora_cat mascot */}
+            <section className="relative z-10 rounded-t-[26px] border-t border-hairline bg-bench py-16 sm:py-20 lg:py-24">
+              <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
+                <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
+                  <motion.div
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
+                    className="lg:col-span-7"
+                  >
+                    {/* Brand Identity with Vedora Logo */}
+                    <div className="flex items-center gap-3.5">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[10px] border border-hairline bg-plate p-2">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src="/elements/vedora_logo_light.webp"
+                          alt={`${content.meta.alias} brand logo`}
+                          width={32}
+                          height={32}
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 text-sm">
+                          <span className="font-display font-semibold text-ink">
+                            {content.meta.alias}
+                          </span>
+                          <span aria-hidden="true" className="text-ink-muted">
+                            /
+                          </span>
+                          <a
+                            href={content.meta.links.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="editorial-link font-mono text-xs text-ink-secondary transition-colors duration-150 hover:text-accent"
+                          >
+                            <DecryptedText
+                              text={`@${content.meta.githubUsername}`}
+                            />
+                          </a>
+                        </div>
+                        <p className="mt-0.5 font-mono text-xs font-medium text-accent">
+                          {heroStatus}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Semantic H1 Headline */}
+                    <BlurText
+                      key={`headline-${locale}`}
+                      text={content.hero.headline[locale]}
+                      className="mt-6 max-w-[19ch] font-display text-4xl font-semibold leading-[1.04] tracking-[-0.035em] text-ink sm:text-5xl lg:text-[3.3rem]"
+                    />
+
+                    <p className="mt-4 max-w-[58ch] text-[15px] leading-[1.68] text-ink-secondary sm:text-base">
+                      {heroIntro}
+                    </p>
+
+                    {/* High-Contrast CTA Hierarchy: Champagne Gold Primary + Graphite Secondary */}
+                    <div className="mt-6 flex flex-wrap items-center gap-3">
+                      <Magnet padding={38} magnetStrength={6}>
+                        <a
+                          href="#work"
+                          className="group inline-flex min-h-[46px] items-center gap-2.5 rounded-[10px] bg-accent px-5 text-sm font-bold text-bench transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-accent-hover active:scale-[0.97]"
+                        >
+                          <span>{content.hero.primaryCta[locale]}</span>
+                          <ArrowDownRight
+                            size={16}
+                            weight="bold"
+                            className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                          />
+                        </a>
+                      </Magnet>
+
+                      <CopyEmailButton
+                        email={content.meta.email}
+                        label={UI_COPY.hero.copyEmail[locale]}
+                        copiedLabel={UI_COPY.hero.copied[locale]}
+                      />
+                    </div>
+
+                    {/* 4-column Engineering Metrics Strip */}
+                    <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-hairline pt-6 sm:grid-cols-4">
+                      <div>
+                        <dt className="font-mono text-[11px] text-ink-muted">
+                          GitHub
+                        </dt>
+                        <dd className="mt-1 font-display text-xl font-semibold tabular-nums text-ink">
+                          <CountUp to={telemetry.publicRepos} />{" "}
+                          <span className="font-mono text-xs font-normal text-ink-muted">
+                            repos
+                          </span>
+                        </dd>
+                      </div>
+
+                      <div>
+                        <dt className="font-mono text-[11px] text-ink-muted">
+                          {locale === "en" ? "Shipped" : "Dirilis"}
+                        </dt>
+                        <dd className="mt-1 font-display text-xl font-semibold tabular-nums text-ink">
+                          <CountUp to={content.projects.length} />{" "}
+                          <span className="font-mono text-xs font-normal text-ink-muted">
+                            {locale === "en" ? "systems" : "sistem"}
+                          </span>
+                        </dd>
+                      </div>
+
+                      <div>
+                        <dt className="font-mono text-[11px] text-ink-muted">
+                          {locale === "en" ? "Focus" : "Fokus"}
+                        </dt>
+                        <dd className="mt-1 font-display text-xl font-semibold text-ink">
+                          AI{" "}
+                          <span className="font-mono text-xs font-semibold text-accent">
+                            + IoT
+                          </span>
+                        </dd>
+                      </div>
+
+                      <div>
+                        <dt className="font-mono text-[11px] text-ink-muted">
+                          MAUNC Community
+                        </dt>
+                        <dd className="mt-1 font-display text-xl font-semibold text-ink">
+                          IoT{" "}
+                          <span className="font-mono text-xs font-semibold text-accent">
+                            Lead
+                          </span>
+                        </dd>
+                      </div>
+                    </dl>
+
+                    {/* Social Links WITH Platform Logos */}
+                    <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-hairline pt-5">
+                      {socialLinks.map((social) => (
+                        <a
+                          key={social.label}
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="editorial-link group inline-flex min-h-[36px] items-center gap-2 text-xs font-semibold text-ink-silver transition-colors duration-150 hover:text-accent"
+                        >
+                          <SocialIcon platform={social.platform} size={15} />
+                          <span>{social.label}</span>
+                          <ArrowUpRight
+                            size={12}
+                            weight="bold"
+                            className="text-ink-muted transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                          />
+                        </a>
+                      ))}
+                    </div>
+                  </motion.div>
+
+                  {/* Hero Right: Bespoke Fedora Cat Showcase */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{
+                      duration: 0.5,
+                      delay: 0.06,
+                      ease: [0.23, 1, 0.32, 1],
+                    }}
+                    className="lg:col-span-5"
+                  >
+                    <motion.div
+                      whileHover={{ y: -3 }}
+                      transition={{ type: "spring", stiffness: 260, damping: 24 }}
+                      className="relative overflow-hidden rounded-[14px] border border-hairline bg-plate"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-3 left-3 h-3 w-3 border-t border-l border-accent/60"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-3 right-3 h-3 w-3 border-t border-r border-accent/60"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b border-l border-accent/60"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-3 bottom-3 h-3 w-3 border-r border-b border-accent/60"
+                      />
+
+                      <div className="flex items-center justify-between border-b border-hairline px-5 py-3 font-mono text-[11px]">
+                        <span className="text-ink-silver">
+                          <DecryptedText text="VEDORA // IDENTITY" />
+                        </span>
+                        <span className="text-accent">01</span>
+                      </div>
+
+                      <div className="flex aspect-[5/4] items-center justify-center bg-bench p-6 sm:p-8">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src="/elements/vedora_cat_clean.webp"
+                          alt="Vedora Fedora Cat Mascot"
+                          width={360}
+                          height={304}
+                          className="max-h-[300px] w-auto object-contain select-none"
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between border-t border-hairline px-5 py-3 font-mono text-[11px] text-ink-muted">
+                        <span>AI / EDGE VISION / IOT</span>
+                        <span className="text-ink-silver">
+                          {locale === "en"
+                            ? "Click grid to pulse"
+                            : "Klik grid untuk efek"}
+                        </span>
+                      </div>
+                    </motion.div>
+                  </motion.div>
+                </div>
+              </div>
+            </section>
             {/* GITHUB BANNER (HD), INTERACTIVE BENCH, PULSE & STACK */}
             {content.meta.showGitHubPulse ? (
               <GitHubPulseSection
@@ -526,47 +572,7 @@ export function PortfolioShell({ content, telemetry }: PortfolioShellProps) {
                       </div>
                     </div>
 
-                    {/* Vedora Fedora Cat Mascot Showcase */}
-                    <motion.div
-                      whileHover={{ y: -2 }}
-                      transition={{ type: "spring", stiffness: 260, damping: 24 }}
-                      className="relative mt-7 overflow-hidden rounded-[12px] border border-hairline bg-bench"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute top-2.5 left-2.5 h-2.5 w-2.5 border-t border-l border-accent/60"
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute top-2.5 right-2.5 h-2.5 w-2.5 border-t border-r border-accent/60"
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute bottom-2.5 left-2.5 h-2.5 w-2.5 border-b border-l border-accent/60"
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute right-2.5 bottom-2.5 h-2.5 w-2.5 border-r border-b border-accent/60"
-                      />
-                      <div className="flex items-center justify-between border-b border-hairline px-4 py-2.5 font-mono text-[10px]">
-                        <span className="text-ink-silver">VEDORA // MASCOT</span>
-                        <span className="text-accent">01</span>
-                      </div>
-                      <div className="flex items-center justify-center px-6 py-5">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src="/elements/vedora_cat_clean.webp"
-                          alt="Vedora Fedora Cat Mascot"
-                          loading="lazy"
-                          decoding="async"
-                          width={240}
-                          height={202}
-                          className="h-[168px] w-auto object-contain select-none"
-                        />
-                      </div>
-                    </motion.div>
-
-                    <blockquote className="mt-7 border-l-2 border-accent pl-4 font-mono text-xs leading-relaxed text-ink-silver">
+                    <blockquote className="mt-8 border-l-2 border-accent pl-4 font-mono text-xs leading-relaxed text-ink-silver">
                       &ldquo;{content.meta.motto}&rdquo;
                     </blockquote>
                   </motion.div>
