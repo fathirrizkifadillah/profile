@@ -26,7 +26,7 @@ import { VedoraTitleStage } from "./VedoraTitleStage";
 import { BlurText } from "./reactbits/BlurText";
 import { CountUp } from "./reactbits/CountUp";
 import { DecryptedText } from "./reactbits/DecryptedText";
-import { InteractiveGrid } from "./reactbits/InteractiveGrid";
+import { MagneticFieldCanvas } from "./reactbits/MagneticFieldCanvas";
 import { Magnet } from "./reactbits/Magnet";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -270,8 +270,8 @@ export function PortfolioShell({ content, telemetry }: PortfolioShellProps) {
         ref={rootRef}
         className="relative isolate flex min-h-screen flex-col bg-bench text-ink"
       >
-        {/* Full-viewport Interactive Reactive Grid (responds on hover & click/tap) */}
-        <InteractiveGrid />
+        {/* Full-viewport Magnetic Vector Field Canvas (dipole align on hover, pulse wave on click) */}
+        <MagneticFieldCanvas />
 
         <Navbar locale={locale} onLocaleChange={setLocale} />
         <ScrollSectionCallout locale={locale} />
@@ -496,8 +496,8 @@ export function PortfolioShell({ content, telemetry }: PortfolioShellProps) {
                         <span>AI / EDGE VISION / IOT</span>
                         <span className="text-ink-silver">
                           {locale === "en"
-                            ? "Click grid to pulse"
-                            : "Klik grid untuk efek"}
+                            ? "Click field to pulse"
+                            : "Klik medan untuk efek"}
                         </span>
                       </div>
                     </motion.div>
