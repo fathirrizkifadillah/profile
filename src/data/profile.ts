@@ -81,11 +81,23 @@ export const PROFILE_META = {
 
 export const UI_COPY = {
   nav: {
+    profile: { en: "Profile", id: "Profil" },
+    labs: { en: "Labs", id: "Labs" },
+    github: { en: "GitHub", id: "GitHub" },
     work: { en: "Work", id: "Karya" },
     systems: { en: "Systems", id: "Sistem" },
     timeline: { en: "Timeline", id: "Perjalanan" },
     credentials: { en: "Credentials", id: "Sertifikasi" },
     contact: { en: "Contact", id: "Kontak" },
+  },
+  scrollCallouts: {
+    profile: { en: "Profile!!", id: "Profil!!" },
+    labs: { en: "Labs!", id: "Labs!" },
+    github: { en: "GitHub!", id: "GitHub!" },
+    work: { en: "Work!", id: "Karya!" },
+    systems: { en: "Systems!", id: "Sistem!" },
+    timeline: { en: "Timeline!", id: "Perjalanan!" },
+    contact: { en: "Contact!", id: "Kontak!" },
   },
   hero: {
     status: {

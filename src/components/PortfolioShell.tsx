@@ -19,6 +19,7 @@ import { CopyEmailButton } from "./CopyEmailButton";
 import { GitHubPulseSection } from "./GitHubPulseSection";
 import { Navbar } from "./Navbar";
 import { ProjectsShowcase } from "./ProjectsShowcase";
+import { ScrollSectionCallout } from "./ScrollSectionCallout";
 import { SmoothScrollProvider } from "./SmoothScrollProvider";
 import { SocialIcon, type SocialPlatform } from "./SocialIcons";
 import { VedoraTitleStage } from "./VedoraTitleStage";
@@ -273,6 +274,7 @@ export function PortfolioShell({ content, telemetry }: PortfolioShellProps) {
         <InteractiveGrid />
 
         <Navbar locale={locale} onLocaleChange={setLocale} />
+        <ScrollSectionCallout locale={locale} />
 
         <main className="relative z-10 flex-1">
           {/* STAGE 1 — Pure Full-Span VEDORA Title Opening (~82dvh, natural scroll, zero slide-hijack) */}
@@ -281,7 +283,10 @@ export function PortfolioShell({ content, telemetry }: PortfolioShellProps) {
           {/* RISING BODY — Split Hero (vedora_cat + copy) rises smoothly over VEDORA title stage */}
           <div ref={risingBodyRef} className="relative z-10">
             {/* SPLIT HERO — Restored balanced 7/5 layout with vedora_cat mascot */}
-            <section className="relative z-10 rounded-t-[26px] border-t border-hairline bg-bench py-16 sm:py-20 lg:py-24">
+            <section
+              id="profile"
+              className="relative z-10 scroll-mt-24 rounded-t-[26px] border-t border-hairline bg-bench py-16 sm:py-20 lg:py-24"
+            >
               <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
                   <motion.div

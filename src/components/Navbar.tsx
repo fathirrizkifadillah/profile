@@ -11,6 +11,9 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
+  { id: "profile", key: "profile" },
+  { id: "labs", key: "labs" },
+  { id: "github", key: "github" },
   { id: "work", key: "work" },
   { id: "systems", key: "systems" },
   { id: "timeline", key: "timeline" },
@@ -39,7 +42,7 @@ export function Navbar({ locale, onLocaleChange }: NavbarProps) {
         <div className="mx-auto max-w-[1280px]">
           <nav
             aria-label="Primary navigation"
-            className="mx-auto flex items-center justify-between gap-4 rounded-[12px] border border-hairline bg-plate/92 px-3 py-2 backdrop-blur-md md:w-max md:gap-6 md:px-3.5"
+            className="mx-auto flex items-center justify-between gap-3 rounded-[12px] border border-hairline bg-plate/92 px-3 py-2 backdrop-blur-md md:w-max md:gap-4 lg:gap-5 lg:px-3.5"
           >
             <a
               href="#top"
@@ -66,7 +69,7 @@ export function Navbar({ locale, onLocaleChange }: NavbarProps) {
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className="inline-flex min-h-[36px] items-center rounded-[8px] px-3 text-sm font-medium text-ink-secondary transition-[background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-recess hover:text-ink"
+                    className="inline-flex min-h-[36px] items-center whitespace-nowrap rounded-[8px] px-2 text-[13px] font-medium text-ink-secondary transition-[background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-recess hover:text-ink lg:px-2.5 lg:text-sm"
                   >
                     {UI_COPY.nav[item.key][locale]}
                   </a>

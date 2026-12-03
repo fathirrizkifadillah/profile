@@ -41,8 +41,9 @@ export function InteractiveGrid() {
     function resize() {
       if (!canvas || !ctx) return;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
+      // Exclude native right scrollbar width so edge cells never clip behind the scrollbar
+      width = document.documentElement.clientWidth || window.innerWidth;
+      height = document.documentElement.clientHeight || window.innerHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -138,6 +139,16 @@ export function InteractiveGrid() {
 
     function onPointerMove(event: PointerEvent) {
       if (event.pointerType !== "mouse" || prefersReducedMotion) return;
+      // Clear highlight when pointer reaches native scrollbar or outer viewport chrome
+      if (
+        event.clientX < 0 ||
+        event.clientX >= width - 2 ||
+        event.clientY <= 2 ||
+        event.clientY >= height - 2
+      ) {
+        onPointerLeave();
+        return;
+      }
       const nextCol = Math.floor(event.clientX / CELL);
       const nextRow = Math.floor(event.clientY / CELL);
       if (nextCol !== hoverCol || nextRow !== hoverRow) {
@@ -177,6 +188,7 @@ export function InteractiveGrid() {
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
+    window.addEventListener("blur", onPointerLeave);
     document.addEventListener("mouseleave", onPointerLeave);
 
     return () => {
@@ -184,6 +196,7 @@ export function InteractiveGrid() {
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("blur", onPointerLeave);
       document.removeEventListener("mouseleave", onPointerLeave);
     };
   }, []);

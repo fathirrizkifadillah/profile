@@ -85,8 +85,9 @@ export function GitHubPulseSection({
 
   return (
     <section
-      aria-label="GitHub engineering telemetry and interactive bench"
-      className="relative z-10 rounded-t-[24px] border-t border-hairline bg-plate pt-20 pb-16 sm:pt-24 sm:pb-22"
+      id="labs"
+      aria-label="Interactive engineering bench and GitHub telemetry"
+      className="relative z-10 scroll-mt-24 rounded-t-[24px] border-t border-hairline bg-plate pt-20 pb-16 sm:pt-24 sm:pb-22"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         {/* Top Row: Large HD GitHub Banner + 4-Mode Interactive Engineering Sandbox */}
@@ -153,11 +154,12 @@ export function GitHubPulseSection({
 
         {/* GitHub Activity & Stack Header */}
         <motion.div
+          id="github"
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
-          className="mt-14 flex flex-col justify-between gap-4 border-t border-hairline pt-12 sm:flex-row sm:items-end"
+          className="mt-14 flex scroll-mt-28 flex-col justify-between gap-4 border-t border-hairline pt-12 sm:flex-row sm:items-end"
         >
           <div>
             <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
