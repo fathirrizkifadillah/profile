@@ -25,8 +25,8 @@ import { SocialIcon, type SocialPlatform } from "./SocialIcons";
 import { VedoraTitleStage } from "./VedoraTitleStage";
 import { BlurText } from "./reactbits/BlurText";
 import { CountUp } from "./reactbits/CountUp";
+import { CircuitTraceCanvas } from "./reactbits/CircuitTraceCanvas";
 import { DecryptedText } from "./reactbits/DecryptedText";
-import { MagneticFieldCanvas } from "./reactbits/MagneticFieldCanvas";
 import { Magnet } from "./reactbits/Magnet";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -270,8 +270,8 @@ export function PortfolioShell({ content, telemetry }: PortfolioShellProps) {
         ref={rootRef}
         className="relative isolate flex min-h-screen flex-col bg-bench text-ink"
       >
-        {/* Full-viewport Magnetic Vector Field Canvas (dipole align on hover, pulse wave on click) */}
-        <MagneticFieldCanvas />
+        {/* Full-viewport PCB Circuit Trace Canvas (90/45 deg hardware buses + click signal packets) */}
+        <CircuitTraceCanvas />
 
         <Navbar locale={locale} onLocaleChange={setLocale} />
         <ScrollSectionCallout locale={locale} />
@@ -496,8 +496,8 @@ export function PortfolioShell({ content, telemetry }: PortfolioShellProps) {
                         <span>AI / EDGE VISION / IOT</span>
                         <span className="text-ink-silver">
                           {locale === "en"
-                            ? "Click field to pulse"
-                            : "Klik medan untuk efek"}
+                            ? "Click circuit to pulse"
+                            : "Klik sirkuit untuk sinyal"}
                         </span>
                       </div>
                     </motion.div>
